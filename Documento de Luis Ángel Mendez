@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una pequeña sorpresa para mi bonita 🎄💗</title>
+<meta name="claude:search" content="Regalo navideño interactivo y romántico en español. Se abre una carta, se tocan tres tarjetas ilustradas y una caja de regalo para descubrir mensajes, con nieve, corazones y luces.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Parisienne&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6ee;--bg2:#fbdde3;--paper:#fffdf9;--ink:#4d1f2c;--red:#a8123e;--gold:#b88a2e;--pink:#f4b6c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2a0d18;--bg2:#4a1529;--paper:#3b1522;--ink:#fdebe4;--red:#ff8fa8;--gold:#e8c370;--pink:#b85872;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#2a0d18;--bg2:#4a1529;--paper:#3b1522;--ink:#fdebe4;--red:#ff8fa8;--gold:#e8c370;--pink:#b85872;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%) fixed var(--bg);color:var(--ink);font:500 1.22rem/1.55 'Cormorant Garamond',Georgia,serif;text-align:center;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.luces{display:flex;justify-content:space-around;border-top:2px solid var(--gold);height:30px}
+.luces i{width:10px;height:15px;border-radius:50%;background:#d61f4f;color:#d61f4f;margin-top:2px;box-shadow:0 0 12px 3px currentColor;animation:luz 2.4s infinite}
+.luces i:nth-child(3n+2){background:#f2b93b;color:#f2b93b;animation-delay:.8s}
+.luces i:nth-child(3n){background:#f48aa8;color:#f48aa8;animation-delay:1.6s}
+@keyframes luz{50%{opacity:.35;box-shadow:none}}
+section{display:none;max-width:440px;margin:auto;padding:28px 20px 90px;min-height:calc(100vh - 40px);flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;z-index:1}
+section.on{display:flex;animation:entra .9s ease}
+@keyframes entra{from{opacity:0;transform:scale(.96)}}
+h1,h2,h3{font-family:Parisienne,cursive;font-weight:400;color:var(--red);line-height:1.25}
+h1{font-size:2.9rem}h2{font-size:2.3rem}h3{font-size:1.7rem}
+button{font:600 1.2rem 'Cormorant Garamond',Georgia,serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{min-height:54px;padding:12px 30px;border-radius:40px;border:2px solid #e2bd6a;background:#a8123e;color:#fff;box-shadow:0 8px 22px #a8123e55}
+.btn:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+#atras{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:6;background:var(--paper);color:var(--ink);border:1px solid var(--gold);border-radius:30px;min-height:44px;padding:6px 18px;font-size:1rem}
+[hidden]{display:none!important}
+.grande{font-size:5rem;animation:flota 3.5s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-12px)}}
+
+.sobre{background:var(--paper);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-8px;border-radius:6px;padding:30px 24px;box-shadow:0 18px 40px #6b0f2a33;text-align:left;transform-origin:top}
+.on .sobre{animation:abre 1.3s ease both}
+@keyframes abre{from{transform:perspective(800px) rotateX(-85deg);opacity:0}}
+.sobre p{margin-bottom:14px}
+.sobre span{opacity:0;animation:aparece .7s forwards}
+.sobre.todo span{animation:none;opacity:1}
+@keyframes aparece{to{opacity:1}}
+.despues{animation:aparece .8s both}
+
+.tarjeta{width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--gold);border-radius:120px 120px 18px 18px;padding:14px 14px 16px;box-shadow:0 10px 26px #6b0f2a26;transition:transform .3s}
+.tarjeta:active{transform:scale(.97) rotate(-1deg)}
+.tarjeta svg{width:100%;height:auto;max-height:190px}
+.tarjeta h3{display:block}
+.tarjeta small{font-size:1rem;color:var(--gold)}
+.tarjeta p{max-height:0;overflow:hidden;opacity:0;transition:max-height .8s,opacity .8s}
+.tarjeta.abierta p{max-height:400px;opacity:1;padding-top:8px}
+.tarjeta.abierta small{display:none}
+.tarjeta.abierta .viva{animation:flota 2s ease-in-out infinite}
+
+#caja{background:none;border:0;width:250px;position:relative;animation:flota 3s ease-in-out infinite}
+#caja::before{content:"";position:absolute;inset:-35px;border-radius:50%;background:radial-gradient(#ffd97a99,#ff9db544 45%,transparent 70%);animation:luz2 2.6s infinite;z-index:-1}
+@keyframes luz2{50%{transform:scale(1.15);opacity:.6}}
+#caja svg{width:100%;overflow:visible}
+#tapa{transition:transform 1.1s cubic-bezier(.3,1.4,.5,1),opacity 1.1s;transform-origin:center;transform-box:fill-box}
+#caja.abierto{animation:tiembla .6s}
+#caja.abierto #tapa{transform:translate(50px,-120px) rotate(32deg);opacity:0}
+@keyframes tiembla{25%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+.deseo{font-size:1.55rem;background:var(--paper);border:2px solid var(--gold);border-radius:24px;padding:28px 22px;box-shadow:0 0 45px #ff8fab77}
+.revela{animation:revela 2.6s ease both}
+@keyframes revela{from{opacity:0;filter:blur(12px);transform:translateY(30px) scale(.9)}}
+.ultimo{font-size:1.5rem}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.sobre span{opacity:1}canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="luces" id="luces" aria-hidden="true"></div>
+
+<section class="on">
+<div class="grande" aria-hidden="true">🎄</div>
+<h1>Holaaa, mi bonita 💗</h1>
+<p>Tengo una pequeña sorpresita para ti...</p>
+<button class="btn" data-ir="1">Abrir mi regalito 🎁</button>
+</section>
+
+<section>
+<h2>Una cartita para ti 💌</h2>
+<div class="sobre" id="carta">
+<p>Bonitaaa, quizá esta Navidad no pueda estar ahí contigo para darte un regalito en persona, pero no quería dejar pasar la oportunidad de tener un detallito contigo.</p>
+<p>Así que decidí hacerte algo diferente, algo que preparé especialmente para ti.</p>
+<p>Espero que cuando veas esto te saque una sonrisa y, claro, que te agrade. Tal vez no sea la gran cosa, pero lo hice con muchísimo cariño y espero que podamos vernos pronto.</p>
+<p>Te quiero mucho y espero que tengas una Navidad muy bonita. 💗</p>
+</div>
+<button class="btn" id="sigue1" data-ir="2">Continuar ✨</button>
+</section>
+
+<section>
+<h2>Momentos y sueños por compartir</h2>
+
+<button class="tarjeta" aria-expanded="false">
+<svg viewBox="0 0 300 160" aria-hidden="true">
+<rect width="300" height="160" rx="14" fill="#3d1140"/>
+<path d="M60 0L10 120H110Z" fill="#ff7aa2" opacity=".35"/><path d="M240 0L190 120H290Z" fill="#ffd36b" opacity=".35"/><path d="M150 0L100 120H200Z" fill="#9fd0ff" opacity=".25"/>
+<rect x="70" y="95" width="160" height="14" rx="4" fill="#c9a24b"/><circle cx="150" cy="65" r="9" fill="#fff0e6"/><path d="M138 95q12-40 24 0z" fill="#fff0e6"/>
+<g class="viva" fill="#16060f"><circle cx="118" cy="120" r="16"/><path d="M90 160q28-50 56 0z"/><circle cx="178" cy="124" r="15"/><path d="M152 160q26-46 52 0z"/></g>
+<g fill="#ffe9a8" font-size="18"><text x="25" y="40">✦</text><text x="255" y="55">♪</text><text x="205" y="30">✦</text><text x="80" y="55">♫</text></g>
+</svg>
+<h3>Más canciones por compartir</h3><small>Tócame 🎶</small>
+<p>Ir a conciertos contigo fue algo increíble para mí. Espero que no sean los únicos y que todavía nos queden muchas canciones, conciertos y momentos por compartir.</p>
+</button>
+
+<button class="tarjeta" aria-expanded="false">
+<svg viewBox="0 0 300 160" aria-hidden="true">
+<rect width="300" height="160" rx="14" fill="#fde3e8"/>
+<g stroke="#5c8a5a" stroke-width="3" fill="none"><path d="M55 150Q45 110 50 80M70 150Q85 120 85 100"/></g>
+<g font-size="34" text-anchor="middle"><text x="50" y="85">🌸</text><text x="88" y="108">🌷</text></g>
+<g class="viva"><rect x="115" y="70" width="90" height="62" rx="5" fill="#fffaf0" stroke="#b88a2e" stroke-width="2"/><path d="M115 72l45 35 45-35" fill="none" stroke="#b88a2e" stroke-width="2"/><text x="160" y="116" font-size="24" text-anchor="middle">💗</text></g>
+<rect x="225" y="102" width="46" height="40" fill="#a8123e"/><path d="M248 102v40M225 114h46" stroke="#f2cf7a" stroke-width="6"/>
+<g fill="#b88a2e" font-size="20"><text x="120" y="40">✦</text><text x="220" y="55">★</text><text x="30" y="35">♥</text><text x="260" y="30">✦</text></g>
+</svg>
+<h3>Esos pequeños detallitos</h3><small>Tócame 💗</small>
+<p>A veces son los pequeños detallitos los que hacen especiales los momentos. Y la verdad, espero que nunca nos falten las ganas de sorprendernos y hacernos sonreír.</p>
+</button>
+
+<button class="tarjeta" aria-expanded="false">
+<svg viewBox="0 0 300 160" aria-hidden="true">
+<rect width="300" height="160" rx="14" fill="#cfe4f2"/><circle cx="240" cy="38" r="18" fill="#ffd36b"/>
+<path d="M0 120L80 50l60 60 55-50 105 70v30H0z" fill="#b69ac4"/><path d="M0 125q90-30 160 5t140-10v40H0z" fill="#7fae7b"/>
+<path d="M150 160q-30-25 20-35t10-25" fill="none" stroke="#fff6e0" stroke-width="5" stroke-dasharray="7 7"/>
+<g class="viva" fill="#4d1f2c"><circle cx="90" cy="110" r="8"/><path d="M80 145l4-24q6-6 12 0l4 24z"/><circle cx="115" cy="114" r="7"/><path d="M103 145l9-22q3-4 7 0l9 22z"/></g>
+<g transform="rotate(-8 245 125)"><rect x="220" y="105" width="52" height="38" fill="#fff3d6" stroke="#b88a2e"/><path d="M237 105v38M255 105v38" stroke="#b88a2e"/><text x="246" y="128" font-size="14" text-anchor="middle">📍</text></g>
+<text x="40" y="35" font-size="24">✈️</text>
+</svg>
+<h3>Muchos lugares por descubrir</h3><small>Tócame 🌎</small>
+<p>También quiero que nos falten lugares por conocer, caminos por recorrer y nuevas experiencias por vivir. Porque hay muchísimos lugares que me gustaría descubrir contigo.</p>
+</button>
+<button class="btn" data-ir="3">Seguir descubriendo 🎁</button>
+</section>
+
+<section>
+<h2 id="intro">Creo que todavía hay algo más para ti...</h2>
+<button id="caja" aria-label="Abrir la caja de regalo">
+<svg viewBox="0 0 200 190">
+<rect x="30" y="85" width="140" height="95" rx="6" fill="#a8123e"/><rect x="88" y="85" width="24" height="95" fill="#e8c370"/>
+<g id="tapa"><rect x="20" y="62" width="160" height="30" rx="6" fill="#c41b4c"/><rect x="86" y="62" width="28" height="30" fill="#f2cf7a"/>
+<path d="M100 62C60 10 30 45 60 60zM100 62C140 10 170 45 140 60z" fill="#f4b6c4" stroke="#b88a2e" stroke-width="3"/><circle cx="100" cy="60" r="10" fill="#e8c370"/></g>
+<g fill="#fff3c4" font-size="16"><text x="45" y="125">✦</text><text x="140" y="160">✦</text><text x="55" y="165">♥</text><text x="135" y="115">♥</text></g>
+</svg>
+</button>
+<p id="toca">Toca la cajita</p>
+<p class="deseo revela" id="deseo" hidden>Si pudiera pedir un pequeño deseo esta Navidad, sería seguir construyendo y creciendo, creando momentos lindos contigo, porque te quiero, pero te quiero para toda la vida. 💖🫶🏻</p>
+<button class="btn despues" id="misterio" style="animation-delay:4s" data-ir="4" hidden>Una última cosita...</button>
+</section>
+
+<section>
+<div class="grande" aria-hidden="true">✨</div>
+<p class="ultimo revela">Ojalá esta sea una de muchas Navidades en las que pueda hacerte sonreír. 💗</p>
+<button class="btn despues" style="animation-delay:2.5s" data-ir="5">Cerrar mi regalito 🎄</button>
+</section>
+
+<section>
+<div class="grande" aria-hidden="true">🎄</div>
+<h1>Feliz Navidad, mi bonita 🎄💗</h1>
+<p>Con cariño, alguien que quiso hacerte algo especial.</p>
+<button class="btn despues" style="animation-delay:4s" data-ir="0">Volver a vivirlo 💗</button>
+</section>
+
+<button id="atras" hidden>‹ Atrás</button>
+
+<script>
+const $=s=>document.querySelector(s), S=[...document.querySelectorAll('section')];
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let actual=0;
+$('#luces').innerHTML='<i></i>'.repeat(13);
+
+// Carta: aparece palabra por palabra
+let n=0;
+document.querySelectorAll('#carta p').forEach(p=>{
+  p.innerHTML=p.textContent.split(' ').map(w=>`<span style="animation-delay:${(1.2+n++*.14).toFixed(2)}s">${w}</span>`).join(' ');
+});
+$('#carta').onclick=()=>{$('#carta').classList.add('todo');$('#sigue1').className='btn'};
+$('#sigue1').className='btn despues';
+$('#sigue1').style.animationDelay=(1.5+n*.14)+'s';
+
+function ir(i){
+  S[actual].classList.remove('on');actual=i;S[i].classList.add('on');
+  $('#atras').hidden=i===0;scrollTo(0,0);
+}
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.ir;
+  if(i===0){location.reload();return}
+  estallido(innerWidth/2,innerHeight/2,45);ir(i);
+});
+$('#atras').onclick=()=>ir(actual-1);
+document.querySelectorAll('.tarjeta').forEach(t=>t.onclick=e=>{
+  const a=t.classList.toggle('abierta');t.setAttribute('aria-expanded',a);
+  if(a){const r=t.getBoundingClientRect();estallido(e.clientX||r.left+r.width/2,e.clientY||r.top+60,16)}
+});
+$('#caja').onclick=()=>{
+  const c=$('#caja');if(c.classList.contains('abierto'))return;
+  c.classList.add('abierto');
+  const r=c.getBoundingClientRect();estallido(r.left+r.width/2,r.top+r.height/2,90);
+  setTimeout(()=>{
+    c.hidden=$('#toca').hidden=$('#intro').hidden=true;
+    $('#deseo').hidden=$('#misterio').hidden=false;
+    estallido(innerWidth/2,innerHeight/3,60);
+  },quieto?0:1200);
+};
+
+// Nieve, corazones y estrellas
+const cv=$('#c'),x=cv.getContext('2d'),F=['•','•','•','❄','♥','✦'],C=['#f27d9b','#d9a93f','#d61f4f'];
+let P=[],W,H;
+function medir(){const d=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+medir();addEventListener('resize',medir);
+const azar=a=>a[Math.random()*a.length|0];
+function copo(y){const f=azar(F);return{f,x:Math.random()*W,y,vx:(Math.random()-.5)*.4,vy:.3+Math.random()*.6,t:9+Math.random()*9,c:f==='•'||f==='❄'?'#e9a9bd':azar(C),v:0}}
+for(let i=0;i<34;i++)P.push(copo(Math.random()*H));
+function estallido(px,py,k){
+  if(quieto)return;
+  for(let i=0;i<k;i++){const a=Math.random()*6.28,s=1+Math.random()*5;P.push({f:azar(['♥','✦','•']),x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,t:10+Math.random()*14,c:azar(C),v:1})}
+}
+(function anima(){
+  if(quieto)return;
+  x.clearRect(0,0,W,H);
+  P=P.filter(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.v){p.vy+=.06;p.v-=.012;if(p.v<=0)return false}
+    else if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+    x.globalAlpha=p.v||.65;x.fillStyle=p.c;x.font=p.t+'px serif';x.fillText(p.f,p.x,p.y);return true;
+  });
+  requestAnimationFrame(anima);
+})();
+</script>
+</body>
+</html>
